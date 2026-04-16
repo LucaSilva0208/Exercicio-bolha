@@ -1,0 +1,89 @@
+#include <stdlib.h>
+#include <locale.h>
+void bolha (int tamanhoVetor, int* v);
+int main()
+{
+    setlocale(LC_ALL,"portuguese");
+
+    int *v = malloc(sizeof(int) * 8);
+    *(v+0)=1;
+    *(v+1)=2;
+    *(v+2)=3;
+    *(v+3)=4;
+    *(v+4)=5;
+    *(v+5)=6;
+    *(v+6)=7;
+    *(v+7)=8;
+    bolha(8, v);
+
+    int *v1 = malloc(sizeof(int) * 16);
+    *(v1+0)=25;
+    *(v1+1)=48;
+    *(v1+2)=37;
+    *(v1+3)=12;
+    *(v1+4)=57;
+    *(v1+5)=86;
+    *(v1+6)=33;
+    *(v1+7)=92;
+    *(v1+8)=13;
+    *(v1+9)=29;
+    *(v1+10)=45;
+    *(v1+11)=32;
+    *(v1+12)=78;
+    *(v1+13)=55;
+    *(v1+14)=64;
+    *(v1+15)=8;
+    bolha(16, v1);
+
+    int *v2 = malloc(sizeof(int) * 20);
+    *(v2+0)=25;
+    *(v2+1)=48;
+    *(v2+2)=37;
+    *(v2+3)=12;
+    *(v2+4)=57;
+    *(v2+5)=86;
+    *(v2+6)=33;
+    *(v2+7)=92;
+    *(v2+8)=13;
+    *(v2+9)=29;
+    *(v2+10)=45;
+    *(v2+11)=32;
+    *(v2+12)=78;
+    *(v2+13)=55;
+    *(v2+14)=64;
+    *(v2+15)=8;
+    *(v2+16)=7;
+    *(v2+17)=81;
+    *(v2+18)=99;
+    *(v2+19)=19;
+    bolha(20, v2);
+}
+void bolha (int tamanhoVetor, int* v)
+
+{
+
+    int i,k,aux,trocas=0,opCritReal=0;
+    for (i=tamanhoVetor-1; i>=1; i--)
+    {
+        for (k=0; k<i; k++)
+        {
+            opCritReal++;
+            if ( *(v+k) > *(v+k+1) )
+            {
+                aux = *(v+k);
+                *(v+k)= *(v+k+1);
+                *(v+k+1) = aux;
+                trocas++;
+            }
+        }
+    }
+    printf ("\n\nCom %d números inseridos\n",tamanhoVetor);
+    printf ("\n\nNúmeros de trocas realizadas:%d\nComparações Realizadas:%d\n\n",trocas,opCritReal);
+
+    i=0;
+    while (i < tamanhoVetor)
+    {
+        printf("%2d  ", *(v+i));
+        i++;
+    }
+}
